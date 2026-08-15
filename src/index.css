@@ -1,0 +1,96 @@
+:root {
+  /* Superficie */
+  --color-bg: #f4f7f2;
+  --color-surface: #ffffff;
+  --color-border: #e1e6dd;
+
+  /* Texto */
+  --color-text: #1e2a20;
+  --color-text-muted: #5f6f61;
+
+  /* Marca */
+  --color-primary: #2f6b4f;
+  --color-primary-dark: #1f4d38;
+  --color-primary-soft: #e5efe8;
+
+  /* Ubicaciones (para reconocer de un vistazo) */
+  --color-refri: #3f6c7a;
+  --color-refri-soft: #e4eef0;
+  --color-alacena: #a86a34;
+  --color-alacena-soft: #f4ebe0;
+
+  /* Semaforo de caducidad */
+  --color-ok: #3f8a5b;
+  --color-ok-soft: #e6f2ea;
+  --color-proximo: #c98a1f;
+  --color-proximo-soft: #faf0dc;
+  --color-urgente: #c1483c;
+  --color-urgente-soft: #fbe8e5;
+  --color-vencido: #7a2b2b;
+  --color-vencido-soft: #f3dcdc;
+
+  --font-display: "Space Grotesk", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+button {
+  font-family: var(--font-display);
+}
+
+button {
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  border-radius: var(--radius-sm);
+  transition: transform 0.08s ease, opacity 0.15s ease;
+}
+
+button:active {
+  transform: scale(0.97);
+}
+
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+input,
+select {
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}

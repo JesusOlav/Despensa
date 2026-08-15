@@ -1,0 +1,33 @@
+name: Supabase keep-alive
+
+# Supabase free tier pausa el proyecto tras 7 dias sin actividad. Este
+# workflow hace una peticion ligera cada 3 dias para que nunca llegue a
+# ese limite. No modifica datos, solo lee 1 fila de "categorias" con la
+# anon key (misma que ya usa el frontend, no es secreta por diseno, pero
+# igual se guarda como secret del repo para no tenerla suelta en el yml).
+
+on:
+  schedule:
+    - cron: '0 8 */3 * *'
+  # Permite lanzarlo a mano desde la pestaña Actions de GitHub, util para
+  # probar que los secrets esten bien configurados sin esperar al cron.
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping a Supabase REST API
+        run: |
+          STATUS=$(curl -s -o /dev/null -w "%{http_code}" \
+            "${SUPABASE_URL}/rest/v1/categorias?select=id&limit=1" \
+            -H "apikey: ${SUPABASE_ANON_KEY}" \
+            -H "Authorization: Bearer ${SUPABASE_ANON_KEY}")
+          echo "Supabase respondio con status $STATUS"
+          if [ "$STATUS" -ge 400 ]; then
+            echo "::error::Supabase respondio con un error ($STATUS), revisa los secrets del repo."
+            exit 1
+          fi
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
